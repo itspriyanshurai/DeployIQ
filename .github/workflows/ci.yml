@@ -1,0 +1,31 @@
+name: DeployIQ CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install root tools
+        run: npm install
+      - name: Install server
+        run: npm install
+        working-directory: server
+      - name: Install client
+        run: npm install
+        working-directory: client
+      - name: Server tests
+        run: npm test
+        working-directory: server
+      - name: Client tests
+        run: npm test
+        working-directory: client
+      - name: Production build
+        run: npm run build
+        working-directory: client

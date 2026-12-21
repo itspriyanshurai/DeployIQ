@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "DeployIQ API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "projectId",
+      "value": "replace-with-project-id"
+    },
+    {
+      "key": "releaseId",
+      "value": "replace-with-release-id"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "List projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects"
+          }
+        },
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Sample API\",\"description\":\"Assessment demo project\",\"repositoryUrl\":\"https://github.com/example/sample-api\"}"
+            },
+            "url": "{{baseUrl}}/api/projects"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Releases",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/releases"
+      }
+    },
+    {
+      "name": "Deployments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/deployments"
+      }
+    },
+    {
+      "name": "Analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/analytics/overview"
+      }
+    },
+    {
+      "name": "Audit logs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/audit-logs"
+      }
+    }
+  ]
+}

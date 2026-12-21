@@ -1,0 +1,6 @@
+import { z } from 'zod';
+const id = z.string().regex(/^[a-f\d]{24}$/i, 'Invalid MongoDB id');
+export const projectCreate = z.object({ body: z.object({ name: z.string().trim().min(2).max(80), description: z.string().max(500).optional(), repositoryUrl: z.string().url().or(z.literal('')).optional(), team: z.string().max(80).optional() }), query: z.any(), params: z.any() });
+export const releaseCreate = z.object({ body: z.object({ projectId: id, version: z.string().trim().min(1).max(40), notes: z.string().max(3000).optional(), readiness: z.object({ automatedTests: z.boolean().optional(), codeReview: z.boolean().optional(), environmentVerified: z.boolean().optional(), buildValidated: z.boolean().optional(), migrationsReviewed: z.boolean().optional() }).optional() }), query: z.any(), params: z.any() });
+export const deploymentCreate = z.object({ body: z.object({ projectId: id, releaseId: id, environmentId: id, triggeredBy: z.string().max(100).optional(), commit: z.string().max(80).optional() }), query: z.any(), params: z.any() });
+export const incidentCreate = z.object({ body: z.object({ deploymentId: id, title: z.string().trim().min(3).max(140), description: z.string().max(3000).optional(), severity: z.enum(['low','medium','high','critical']).optional(), assignee: z.string().max(100).optional() }), query: z.any(), params: z.any() });
