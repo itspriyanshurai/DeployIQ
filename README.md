@@ -4,6 +4,14 @@
 
 > **Note:** DeployIQ records and simulates deployment workflows. It does not execute real cloud deployments or monitor production infrastructure.
 
+## Live Demo
+
+- **Application:** https://deployiq-web.onrender.com
+- **Backend API:** https://deployiq-api.onrender.com
+- **API Health Check:** https://deployiq-api.onrender.com/api/health
+
+The frontend and Express API are deployed on Render and connected to a dedicated `deployiq` database in MongoDB Atlas. The backend health endpoint returned HTTP 200 after deployment. The demo workspace is populated with sample projects, environments, releases, deployments and incidents.
+
 ## Features
 
 - **Project Management:** Create, view and manage software projects with repository and team information.
