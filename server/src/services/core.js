@@ -10,9 +10,15 @@ export function calculateReadiness(readiness = {}) {
 export async function audit(action, entityType, entityId, details, metadata = {}) {
   await AuditLog.create({ action, entityType, entityId: String(entityId || ''), details, metadata });
 }
+export async function requireActiveProject(id) {
+  const project = await Project.findById(id);
+  if (!project) throw new AppError('Project not found', 404);
+  if (project.archived) throw new AppError('Archived projects cannot receive new records', 409);
+  return project;
+}
 export async function createDeployment(input) {
   const [project, release, environment] = await Promise.all([
-    Project.findById(input.projectId), Release.findById(input.releaseId), Environment.findById(input.environmentId)
+    requireActiveProject(input.projectId), Release.findById(input.releaseId), Environment.findById(input.environmentId)
   ]);
   if (!project || !release || !environment) throw new AppError('Project, release or environment was not found', 404);
   if (String(release.projectId) !== String(project._id) || String(environment.projectId) !== String(project._id)) throw new AppError('Release and environment must belong to the selected project', 400);
@@ -42,6 +48,7 @@ export async function rollbackDeployment(id, reason = '') {
   const failed = await Deployment.findById(id);
   if (!failed) throw new AppError('Deployment not found',404);
   if (failed.status !== 'failed') throw new AppError('Only failed deployments can be rolled back',409);
+  await requireActiveProject(failed.projectId);
   const previous = await Deployment.findOne({ projectId: failed.projectId, environmentId: failed.environmentId, status: 'successful', _id: { $ne: failed._id } }).sort({ completedAt: -1, createdAt: -1 });
   if (!previous) throw new AppError('No previous successful deployment exists for this environment',409);
   failed.status = 'rolled_back'; await failed.save();

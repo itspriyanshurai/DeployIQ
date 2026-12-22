@@ -4,6 +4,7 @@ export class AppError extends Error {
   }
 }
 export const asyncHandler = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+export const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function sendList(res, data, total, page, limit) {
   res.json({ success: true, data, pagination: { total, page, limit, pages: Math.ceil(total / limit) } });
 }
